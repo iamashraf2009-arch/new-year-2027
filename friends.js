@@ -11,41 +11,44 @@ const friends = {
         message: "Another year, another chapter of our friendship. Here's to more memories!"
     },
 
-    "Mahmud": {
+    "mahmud": {
         nickname: "Mahmud",
         message: "May this year bring you endless happiness and opportunities!"
     },
 
-    "Bayzid": {
+    "bayzid": {
         nickname: "সভাপতি",
         message: "Keep shining and making beautiful memories. Happy New Year!"
-    }
-    
-    "Maria": {
+    },
+
+    "maria": {
         nickname: "lucca Bedi 😁",
         message: "Porasona thik koira kor😒. Happy New Year!"
-    }
-    
-    "Shihab": {
+    },
+
+    "shihab": {
         nickname: "Shihab",
         message: "Keep shining and making beautiful memories. Happy New Year!"
-    }
- 
-    "Tanni": {
+    },
+
+    "tanni": {
         nickname: "Tanni Ammu",
         message: "Happy New Year"
-    }
-     "Sweety": {
+    },
+
+    "sweety": {
         nickname: "Dr. Salty Apu 😁",
         message: "Happy New Year"
-    }
-    
-    "Amir": {
-        nickname: "PC😒 ",
+    },
+
+    "amir": {
+        nickname: "PC😒",
+        message: "Happy New Year"
+    },
+
+    "abdullah": {
+        nickname: "Chikon Abdullah",
         message: "Happy New Year"
     }
-    "Abdullah": {
-        nickname: "Chikon Abdullah ",
-        message: "Happy New Year"
-    }
+
 };
