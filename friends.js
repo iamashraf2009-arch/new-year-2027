@@ -7,12 +7,12 @@ window.friends = {
     },
 
     "salauddin": {
-        nickname: "Salah",
+        nickname: "Salah😎",
         message: "Another year, another chapter of our friendship. Here's to more memories!"
     },
 
     "mahmud": {
-        nickname: "Mahmud",
+        nickname: "Mahmud😛",
         message: "May this year bring you endless happiness and opportunities!"
     },
 
