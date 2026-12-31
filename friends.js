@@ -32,7 +32,7 @@ window.friends = {
     },
 
     "tanni": {
-        nickname: "Tanni Ammu",
+        nickname: "Tanni Ammu🥰",
         message: "Happy New Year"
     },
 
