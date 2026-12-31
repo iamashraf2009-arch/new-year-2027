@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +9,15 @@
 
 <title>A New Beginning | 2027</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
 
 :root {
     --bg: #080E1C;
-    --panel: #111B2D;
     --gold: #E8BD72;
     --light-gold: #FFE5AD;
     --white: #F8F5EF;
@@ -38,7 +42,7 @@ body {
     padding: 25px 15px;
 }
 
-/* Background atmosphere */
+/* BACKGROUND */
 
 .background {
     position: fixed;
@@ -68,8 +72,15 @@ body {
 }
 
 @keyframes twinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.7); }
-    50% { opacity: 1; transform: scale(1.5); }
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
 }
 
 .shooting-star {
@@ -87,15 +98,22 @@ body {
         transform: translate(0, 0) rotate(-35deg);
         opacity: 0;
     }
-    5% { opacity: 1; }
+
+    5% {
+        opacity: 1;
+    }
+
     20% {
         transform: translate(-250px, 180px) rotate(-35deg);
         opacity: 0;
     }
-    100% { opacity: 0; }
+
+    100% {
+        opacity: 0;
+    }
 }
 
-/* Main card */
+/* MAIN CARD */
 
 .container {
     position: relative;
@@ -118,12 +136,17 @@ body {
     left: 20%;
     width: 60%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
 }
 
 .eyebrow {
     font-size: 10px;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     color: var(--gold);
     font-weight: 700;
     margin-bottom: 22px;
@@ -143,16 +166,26 @@ h1 {
     font-weight: 700;
     letter-spacing: -5px;
     line-height: 1.1;
-    background: linear-gradient(120deg, #FFE5AD, #BD8A3F, #FFE5AD);
+
+    background: linear-gradient(
+        120deg,
+        #FFE5AD,
+        #BD8A3F,
+        #FFE5AD
+    );
+
     background-size: 200% auto;
     color: transparent;
     background-clip: text;
     -webkit-background-clip: text;
+
     animation: goldShine 5s linear infinite;
 }
 
 @keyframes goldShine {
-    to { background-position: 200% center; }
+    to {
+        background-position: 200% center;
+    }
 }
 
 .divider {
@@ -168,6 +201,8 @@ h1 {
     color: var(--muted);
     margin: 18px 0 28px;
 }
+
+/* INPUT */
 
 input {
     width: 100%;
@@ -192,13 +227,21 @@ input::placeholder {
     color: #778398;
 }
 
+/* BUTTONS */
+
 button {
     width: 100%;
     padding: 16px;
     margin-top: 15px;
     border: 1px solid #F5D394;
     border-radius: 12px;
-    background: linear-gradient(120deg, #D7A957, #F3D494);
+
+    background: linear-gradient(
+        120deg,
+        #D7A957,
+        #F3D494
+    );
+
     color: #172033;
     font-family: inherit;
     font-weight: 700;
@@ -216,6 +259,17 @@ button:active {
     transform: scale(0.98);
 }
 
+.secondary {
+    background: transparent;
+    border: 1px solid #E8BD7260;
+    color: var(--gold);
+}
+
+.secondary:hover {
+    background: #E8BD7215;
+    box-shadow: none;
+}
+
 .footer {
     margin-top: 30px;
     color: #718097;
@@ -223,7 +277,7 @@ button:active {
     letter-spacing: 2px;
 }
 
-/* Greeting screen */
+/* GREETING SCREEN */
 
 #result {
     display: none;
@@ -238,6 +292,7 @@ button:active {
         opacity: 0;
         transform: translateY(30px) scale(.96);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -250,6 +305,7 @@ button:active {
     color: var(--light-gold);
     margin: 22px 0;
     line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .heart {
@@ -259,8 +315,13 @@ button:active {
 }
 
 @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
 }
 
 .message {
@@ -268,6 +329,7 @@ button:active {
     font-size: 15px;
     line-height: 2;
     margin: 20px 0;
+    overflow-wrap: anywhere;
 }
 
 .result-year {
@@ -277,16 +339,7 @@ button:active {
     margin: 15px 0;
 }
 
-.secondary {
-    background: transparent;
-    border: 1px solid #E8BD7260;
-    color: var(--gold);
-}
-
-.secondary:hover {
-    background: #E8BD7215;
-    box-shadow: none;
-}
+/* FIREWORKS */
 
 canvas {
     position: fixed;
@@ -295,15 +348,32 @@ canvas {
     z-index: 1;
 }
 
+/* MOBILE */
+
 @media(max-width: 480px) {
     .container {
         padding: 38px 22px;
     }
 }
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- BACKGROUND -->
 
 <div class="background" id="background">
     <div class="glow"></div>
@@ -311,13 +381,18 @@ canvas {
 
 <canvas id="fireworks"></canvas>
 
+
+<!-- MAIN CARD -->
+
 <div class="container">
 
     <!-- WELCOME SCREEN -->
 
     <div id="welcome">
 
-        <div class="eyebrow">✦ A LITTLE NEW YEAR SURPRISE ✦</div>
+        <div class="eyebrow">
+            ✦ A LITTLE NEW YEAR SURPRISE ✦
+        </div>
 
         <h1>A New Beginning</h1>
 
@@ -343,7 +418,7 @@ canvas {
             maxlength="50"
         >
 
-        <button onclick="revealGreeting()">
+        <button id="revealButton" onclick="revealGreeting()">
             Discover Your Surprise ✨
         </button>
 
@@ -354,7 +429,9 @@ canvas {
 
     <div id="result">
 
-        <div class="eyebrow">✦ THIS ONE IS JUST FOR YOU ✦</div>
+        <div class="eyebrow">
+            ✦ THIS ONE IS JUST FOR YOU ✦
+        </div>
 
         <h2 id="greetingName"></h2>
 
@@ -370,7 +447,8 @@ canvas {
             New memories. New opportunities.
             Endless possibilities.
 
-            <br>
+            <br><br>
+
             Here's to making this year count!
         </p>
 
@@ -384,6 +462,7 @@ canvas {
 
     </div>
 
+
     <div class="footer">
         MADE WITH LOVE · WELCOME 2027
     </div>
@@ -391,63 +470,17 @@ canvas {
 </div>
 
 
+<!-- LOAD FRIENDS FIRST -->
+
+<script src="friends.js"></script>
+
+
+<!-- MAIN JAVASCRIPT -->
+
 <script>
 
 // ========================================
-// 1. PERSONALIZE YOUR FRIENDS HERE
-// ========================================
-
-const friends = {
-    // Your existing friends list
-};
-
-
-// ========================================
-// 2. BACKGROUND STARS
-// ========================================
-
-const background = document.getElementById("background");
-
-for (let i = 0; i < 45; i++) {
-
-    const star = document.createElement("div");
-
-    star.className = "star";
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-
-    const size = Math.random() * 3 + 1;
-
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-
-    star.style.animationDelay = Math.random() * 4 + "s";
-
-    background.appendChild(star);
-
-}
-
-
-// Shooting stars
-
-for (let i = 0; i < 3; i++) {
-
-    const shooting = document.createElement("div");
-
-    shooting.className = "shooting-star";
-
-    shooting.style.top = Math.random() * 50 + "%";
-    shooting.style.left = (40 + Math.random() * 60) + "%";
-    shooting.style.animationDelay = i * 3 + "s";
-
-    background.appendChild(shooting);
-
-}
-
-
-// ========================================
-// 3. GREETING REVEAL
+// 1. GREETING REVEAL
 // ========================================
 
 let currentGreeting = "";
@@ -467,6 +500,8 @@ function revealGreeting() {
         return;
     }
 
+    // Find matching friend
+
     const friend = friends[normalizeName(input)];
 
     const nickname = friend
@@ -477,14 +512,20 @@ function revealGreeting() {
         ? friend.message
         : "May 2027 bring you happiness, success, beautiful memories and countless reasons to smile. Thank you for being a part of my journey!";
 
+    // Prepare greeting for sharing
+
     currentGreeting =
         "Happy New Year, " + nickname + "!\n\n" + message;
+
+    // Display greeting
 
     document.getElementById("greetingName").textContent =
         "Happy New Year, " + nickname + "!";
 
     document.getElementById("greetingMessage").textContent =
         message;
+
+    // Switch screens
 
     document.getElementById("welcome").style.display = "none";
 
@@ -498,13 +539,15 @@ function revealGreeting() {
 
     result.classList.add("reveal");
 
+    // Start fireworks
+
     startFireworks();
 
 }
 
 
 // ========================================
-// 4. BACK BUTTON
+// 2. BACK BUTTON
 // ========================================
 
 function goBack() {
@@ -515,11 +558,13 @@ function goBack() {
 
     document.getElementById("nameInput").value = "";
 
+    stopFireworks();
+
 }
 
 
 // ========================================
-// 5. SHARE GREETING
+// 3. SHARE GREETING
 // ========================================
 
 async function shareGreeting() {
@@ -534,26 +579,34 @@ async function shareGreeting() {
         try {
             await navigator.share(shareData);
         } catch (error) {
-            // Sharing cancelled or unavailable.
+            // User cancelled sharing.
         }
 
     } else if (navigator.clipboard) {
 
         try {
             await navigator.clipboard.writeText(currentGreeting);
+
             alert("Greeting copied! Share it with your friends ❤️");
+
         } catch (error) {
-            alert("Unable to copy. Please select and copy the message.");
+
+            alert("Unable to copy. Please copy the message manually.");
+
         }
 
     } else {
+
         alert(currentGreeting);
+
     }
 
 }
 
 
-// Enter key support
+// ========================================
+// 4. ENTER KEY SUPPORT
+// ========================================
 
 document.getElementById("nameInput")
     .addEventListener("keydown", function(event) {
@@ -566,24 +619,97 @@ document.getElementById("nameInput")
 
 
 // ========================================
+// 5. BACKGROUND STARS
+// ========================================
+
+const background = document.getElementById("background");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion) {
+
+    for (let i = 0; i < 45; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+
+        const size = Math.random() * 3 + 1;
+
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+
+        star.style.animationDelay = Math.random() * 4 + "s";
+
+        background.appendChild(star);
+
+    }
+
+
+    // Shooting stars
+
+    for (let i = 0; i < 3; i++) {
+
+        const shooting = document.createElement("div");
+
+        shooting.className = "shooting-star";
+
+        shooting.style.top = Math.random() * 50 + "%";
+
+        shooting.style.left =
+            (40 + Math.random() * 60) + "%";
+
+        shooting.style.animationDelay = i * 3 + "s";
+
+        background.appendChild(shooting);
+
+    }
+
+}
+
+
+// ========================================
 // 6. FIREWORKS ANIMATION
 // ========================================
 
 const canvas = document.getElementById("fireworks");
+
 const ctx = canvas.getContext("2d");
 
 let particles = [];
+
 let animationRunning = false;
-let animationFrame;
+
+let animationFrame = null;
+
+let fireworksTimeout = [];
+
 
 function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
 resizeCanvas();
 
 window.addEventListener("resize", resizeCanvas);
+
 
 function createFirework(x, y) {
 
@@ -606,6 +732,7 @@ function createFirework(x, y) {
             y: y,
 
             vx: Math.cos(angle) * speed,
+
             vy: Math.sin(angle) * speed,
 
             life: 1,
@@ -622,15 +749,24 @@ function createFirework(x, y) {
 
 }
 
+
 function animateFireworks() {
 
     if (!animationRunning) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
 
-    particles.forEach((p, index) => {
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
 
         p.x += p.vx;
+
         p.y += p.vy;
 
         p.vy += 0.025;
@@ -647,53 +783,93 @@ function animateFireworks() {
 
         ctx.fill();
 
-        if (p.life <= 0) {
-            particles.splice(index, 1);
-        }
-
     });
 
     ctx.globalAlpha = 1;
 
     if (particles.length === 0) {
+
         animationRunning = false;
+
+        ctx.clearRect(
+            0,
+            0,
+            window.innerWidth,
+            window.innerHeight
+        );
+
         return;
+
     }
 
     animationFrame = requestAnimationFrame(animateFireworks);
 
 }
 
+
 function startFireworks() {
 
-    cancelAnimationFrame(animationFrame);
+    if (reducedMotion) return;
 
-    particles = [];
+    stopFireworks();
 
     animationRunning = true;
 
-    createFirework(
-        canvas.width * 0.25,
-        canvas.height * 0.3
+    const launch = (x, y) => {
+
+        createFirework(
+            window.innerWidth * x,
+            window.innerHeight * y
+        );
+
+        if (!animationRunning) return;
+
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+        }
+
+        animateFireworks();
+
+    };
+
+    launch(0.25, 0.30);
+
+    fireworksTimeout.push(
+        setTimeout(() => launch(0.75, 0.25), 400)
     );
 
-    createFirework(
-        canvas.width * 0.75,
-        canvas.height * 0.25
+    fireworksTimeout.push(
+        setTimeout(() => launch(0.50, 0.18), 850)
     );
-
-    createFirework(
-        canvas.width * 0.5,
-        canvas.height * 0.18
-    );
-
-    animateFireworks();
 
 }
 
-<script src="friends.js"></script>
 
-<script>
+function stopFireworks() {
+
+    animationRunning = false;
+
+    if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
+
+    fireworksTimeout.forEach(clearTimeout);
+
+    fireworksTimeout = [];
+
+    particles = [];
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+}
+
+</script>
 
 </body>
 </html>
