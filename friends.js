@@ -40,6 +40,11 @@ window.friends = {
         nickname: "Dr. Salty Apu 😁",
         message: "Happy New Year"
     },
+    
+    "Syeda Sultana Sweety": {
+        nickname: "Dr. Salty Apu 😁",
+        message: "Happy New Year"
+    },
 
     "amir": {
         nickname: "PC😒",
