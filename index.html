@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little New Year Surprise ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #101827;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #e8bd6688 50%, transparent),
+        radial-gradient(2px 2px at 40% 80%, #ffffff88 50%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #e8bd6688 50%, transparent);
+    background-size: 250px 250px;
+    opacity: 0.7;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    padding: 35px 25px;
+    border: 1px solid #ffffff18;
+    border-radius: 25px;
+    background: #182337;
+    box-shadow: 0 20px 80px #0005;
+}
+
+.eyebrow {
+    color: #e8bd66;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 10vw, 55px);
+    line-height: 1.1;
+    color: #f5d58b;
+}
+
+.year {
+    font-size: 75px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -5px;
+    margin: 10px 0;
+}
+
+.description {
+    color: #aeb9ca;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0 30px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #ffffff25;
+    background: #101827;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    font-family: inherit;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #e8bd66;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #e8bd66;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #f5d58b;
+    transform: translateY(-2px);
+}
+
+#result {
+    display: none;
+    animation: appear 0.8s ease;
+}
+
+#result h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #f5d58b;
+    margin: 15px 0;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #d4dbe6;
+    margin: 20px 0;
+}
+
+.heart {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.back {
+    background: transparent;
+    color: #e8bd66;
+    border: 1px solid #e8bd6655;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    color: #77869d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <div id="welcome">
+
+        <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+
+        <h1>Happy New Year</h1>
+
+        <div class="year">2027</div>
+
+        <p class="description">
+            Before the year begins, I have a little
+            message waiting for you.
+            <br>
+            But first, who are you?
+        </p>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter your name..."
+            autocomplete="off"
+        >
+
+        <button onclick="revealGreeting()">
+            Reveal My Greeting ✨
+        </button>
+
+    </div>
+
+    <div id="result">
+
+        <div class="eyebrow">A MESSAGE JUST FOR YOU</div>
+
+        <h2 id="greetingName"></h2>
+
+        <div class="heart">✨ ❤️ ✨</div>
+
+        <p class="message" id="greetingMessage"></p>
+
+        <div class="year" style="font-size:45px">
+            2027
+        </div>
+
+        <p class="description">
+            Here's to another year of memories,
+            laughter and adventures!
+        </p>
+
+        <button class="back" onclick="goBack()">
+            Back
+        </button>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH ❤️ FOR MY PEOPLE
+    </div>
+
+</div>
+
+<script>
+
+// ===================================
+// YOUR FRIENDS' NAMES AND NICKNAMES
+// ===================================
+
+const friends = {
+
+    "ashraf": {
+        nickname: "Ashu",
+        message: "May this year bring you happiness, success and countless beautiful memories. Keep being awesome!"
+    },
+
+    "rahim": {
+        nickname: "Rimu",
+        message: "Another year, another chapter of our friendship. Hope 2027 brings you endless happiness!"
+    },
+
+    "tanvir": {
+        nickname: "Tannu",
+        message: "May your dreams get bigger, your worries get smaller and your happiness keep growing!"
+    },
+
+    "abdullah": {
+        nickname: "Abbu",
+        message: "Wishing you a year full of success, laughter and unforgettable moments. Stay amazing!"
+    }
+
+};
+
+// ===================================
+// REVEAL THE PERSONALIZED GREETING
+// ===================================
+
+function revealGreeting() {
+
+    const input = document
+        .getElementById("nameInput")
+        .value.trim();
+
+    if (!input) {
+        alert("Please enter your name first!");
+        return;
+    }
+
+    const key = input.toLowerCase();
+
+    const friend = friends[key];
+
+    let nickname;
+    let message;
+
+    if (friend) {
+
+        nickname = friend.nickname;
+        message = friend.message;
+
+    } else {
+
+        nickname = input;
+
+        message =
+            "I hope 2027 brings you new opportunities, " +
+            "wonderful memories, happiness and success. " +
+            "Thank you for being a part of my journey!";
+
+    }
+
+    document.getElementById("greetingName").textContent =
+        "Happy New Year, " + nickname + "!";
+
+    document.getElementById("greetingMessage").textContent =
+        message;
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+// ===================================
+// GO BACK
+// ===================================
+
+function goBack() {
+
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("welcome").style.display = "block";
+
+    document.getElementById("nameInput").value = "";
+
+}
+
+document.getElementById("nameInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            revealGreeting();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
