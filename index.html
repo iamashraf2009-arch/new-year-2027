@@ -15,6 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
         :root {
             --bg: #080E1C;
             --gold: #E8BD72;
@@ -366,7 +367,9 @@
                 scroll-behavior: auto !important;
             }
         }
+
     </style>
+
 </head>
 
 <body>
@@ -378,6 +381,7 @@
     </div>
 
     <canvas id="fireworks"></canvas>
+
 
     <!-- MAIN CARD -->
 
@@ -415,11 +419,16 @@
                 maxlength="50"
             >
 
-            <button id="revealButton" type="button" onclick="revealGreeting()">
+            <button
+                id="revealButton"
+                type="button"
+                onclick="revealGreeting()"
+            >
                 Discover Your Surprise ✨
             </button>
 
         </div>
+
 
         <!-- PERSONALIZED GREETING -->
 
@@ -452,11 +461,16 @@
                 Share This Greeting ↗
             </button>
 
-            <button class="secondary" type="button" onclick="goBack()">
+            <button
+                class="secondary"
+                type="button"
+                onclick="goBack()"
+            >
                 Back
             </button>
 
         </div>
+
 
         <div class="footer">
             MADE WITH LOVE · WELCOME 2027
@@ -464,9 +478,11 @@
 
     </div>
 
-    <!-- LOAD FRIENDS FIRST -->
+
+    <!-- LOAD FRIENDS DATABASE FIRST -->
 
     <script src="./friends.js"></script>
+
 
     <!-- MAIN JAVASCRIPT -->
 
@@ -479,7 +495,7 @@
         let currentGreeting = "";
 
         function normalizeName(name) {
-            return name.trim().toLocaleLowerCase();
+            return name.trim().toLowerCase();
         }
 
         function revealGreeting() {
@@ -493,29 +509,38 @@
                 return;
             }
 
-            // Find matching friend safely
+            // Check database availability
 
-            const friend = (window.friends || {})[
-                normalizeName(input)
-            ];
+            if (!window.friends) {
+                alert("Friends database not loaded! Please check friends.js.");
+                console.error("window.friends is undefined.");
+                return;
+            }
 
-            const nickname = friend
-                ? friend.nickname
-                : input;
+            // Find matching friend
 
-            const message = friend
-                ? friend.message
-                : "May 2027 bring you happiness, success, beautiful memories and countless reasons to smile. Thank you for being a part of my journey!";
+            const friend = window.friends[normalizeName(input)];
+
+            if (!friend) {
+                alert("Sorry! This name is not in the friends list.");
+                console.log("Name entered:", input);
+                return;
+            }
+
+            // Get personalized nickname and message
+
+            const nickname = friend.nickname;
+            const message = friend.message;
 
             // Prepare greeting for sharing
 
             currentGreeting =
-                "Happy New Year, " + nickname + "!\n\n" + message;
+                `Happy New Year, ${nickname}!\n\n${message}`;
 
-            // Display greeting
+            // Display personalized greeting
 
             document.getElementById("greetingName").textContent =
-                "Happy New Year, " + nickname + "!";
+                `Happy New Year, ${nickname}!`;
 
             document.getElementById("greetingMessage").textContent =
                 message;
@@ -574,7 +599,7 @@
                 try {
                     await navigator.share(shareData);
                 } catch (error) {
-                    // User cancelled sharing.
+                    // Sharing cancelled by user.
                 }
 
             } else if (navigator.clipboard && window.isSecureContext) {
